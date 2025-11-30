@@ -1,0 +1,207 @@
+# TO-DO LIST APPLICATION PROJECT REPORT
+
+## SCHOOL OF COMPUTER SCIENCE
+
+### COMPUTER SCIENCE ENGINEERING
+
+(CSEG1041)
+(BATCH – 2025–2029)
+
+**SUBMITTED BY:**
+Name: Aditya Kumar
+SAP ID: 590023439
+ENROLLMENT NUMBER: 25010103488
+SEMESTER: 1st
+
+**SUBMITTED TO:**
+Dr. Prashant Trivedi
+
+---
+
+## 2. ABSTRACT
+
+A To-Do List Application is a simple yet powerful productivity tool designed to help users efficiently manage and organize their daily tasks. Manual task tracking can lead to disorganization, forgotten responsibilities, and reduced productivity. This project presents a structured and interactive command-line To-Do List system developed in C programming, allowing users to add tasks, view them, and mark them as completed.
+
+The system uses basic data structures such as arrays and structures (`struct`) to store and manage task-related information. It incorporates conditional statements, loops, and modular programming concepts to ensure smooth execution. The application is lightweight, user-friendly, and demonstrates the core logic-building skills essential in C programming.
+
+Overall, this project highlights how simple applications built in C can help automate everyday activities and serve as a foundation for understanding larger system implementations. The concepts implemented in this project can be further enhanced with advanced features such as file handling, graphical interfaces, and database connectivity.
+
+---
+
+## 3. PROBLEM DEFINITION
+
+Managing tasks manually often results in disorganization, forgotten deadlines, and inefficient workflow. Traditional pen-and-paper methods lack structure and accessibility. Users need a simple, digital, and interactive system to store, track, and manage tasks effectively.
+
+This project aims to develop a To-Do List Application that enables users to:
+
+* Add new tasks
+* View all existing tasks
+* Mark tasks as completed
+* Maintain an organized list of pending and finished work
+
+This solution eliminates manual errors and provides an efficient way to organize tasks, improving productivity and time management.
+
+---
+
+## 4. SYSTEM DESIGN
+
+### 4.1 Flowchart
+
+```
+           +-----------------------+
+           |     Start Program     |
+           +-----------+-----------+
+                       |
+                       v
+            +----------+-----------+
+            | Display Menu Options |
+            +----------+-----------+
+                       |
+                       v
+            +----------+-----------+
+            |  User Inputs Choice  |
+            +------+---------------+
+                   |
+    +--------------+---------------+-----------------+
+    |              |               |                 |
+    v              v               v                 v
+Add Task      View Tasks   Mark Task Completed     Exit
+    |              |               |                 |
+    +--------------+---------------+-----------------+
+                   |
+                   v
+           +-------+--------+
+           |   Repeat Menu  |
+           +----------------+
+```
+
+### 4.2 ALGORITHMS
+
+**Algorithm: Add Task**
+
+1. Check if taskCount < MAX_TASKS.
+2. If full, display "Task list full".
+3. Else, take task title input.
+4. Set task status to "Pending".
+5. Increase taskCount.
+
+**Algorithm: View Tasks**
+
+1. If no tasks exist, display "No tasks available".
+2. Else, display each task with status.
+
+**Algorithm: Mark Task as Completed**
+
+1. Input task number.
+2. Validate task number.
+3. If valid, set status = Completed.
+4. Else, print error message.
+
+**Algorithm: Exit Application**
+
+1. Display "Exiting..."
+2. Terminate program.
+
+---
+
+## 5. IMPLEMENTATION DETAILS
+
+### 5.1 Key Data Structure Used
+
+```c
+struct Task {
+    char title[100];
+    int isCompleted; // 0 = pending, 1 = completed
+};
+```
+
+This structure stores the task title and its status.
+
+### 5.2 Code Snippet – Adding a Task
+
+```c
+if (taskCount < MAX_TASKS) {
+    printf("Enter task title: ");
+    fgets(tasks[taskCount].title, sizeof(tasks[taskCount].title), stdin);
+
+    tasks[taskCount].title[strcspn(tasks[taskCount].title, "\n")] = '\0';
+    tasks[taskCount].isCompleted = 0;
+    taskCount++;
+    printf("Task added successfully!\n");
+} else {
+    printf("Task list is full!\n");
+}
+```
+
+### 5.3 Code Snippet – Viewing Tasks
+
+```c
+for (int i = 0; i < taskCount; i++) {
+    printf("%d. %s [%s]\n", i + 1, tasks[i].title,
+           tasks[i].isCompleted ? "Completed" : "Pending");
+}
+```
+
+### 5.4 Code Snippet – Marking Completion
+
+```c
+int taskNumber;
+printf("Enter task number to mark as completed: ");
+scanf("%d", &taskNumber);
+
+if (taskNumber >= 1 && taskNumber <= taskCount) {
+    tasks[taskNumber - 1].isCompleted = 1;
+    printf("Task marked as completed!\n");
+} else {
+    printf("Invalid task number!\n");
+}
+```
+
+---
+
+## 6. TESTING AND RESULTS
+
+### Test Case 1: Add Task
+
+**Input:** "Buy groceries"
+**Output:** "Task added successfully!"
+
+### Test Case 2: View Tasks
+
+**Output:**
+
+```
+1. Buy groceries [Pending]
+```
+
+### Test Case 3: Mark as Completed
+
+**Input:** 1
+**Output:** "Task marked as completed!"
+
+**Overall Result:**
+The program runs successfully, handles invalid inputs properly, and performs all required operations.
+
+---
+
+## 7. CONCLUSION AND FUTURE WORK
+
+### 7.1 CONCLUSION
+
+The To-Do List Application efficiently manages daily tasks and provides a structured approach to productivity. Built using core C programming concepts such as structures, arrays, loops, and conditional logic, this project demonstrates practical use of fundamental programming techniques. The application is simple yet effective for everyday task management.
+
+### 7.2 FUTURE WORK
+
+* Add file handling to save tasks permanently.
+* Introduce GUI or mobile interface.
+* Add task priority and deadlines.
+* Implement reminder and notification system.
+
+---
+
+## 8. REFERENCES
+
+* Online C Language Resources (GeeksForGeeks, TutorialsPoint)
+* *The C Programming Language* by Brian W. Kernighan and Dennis M. Ritchie
+
+
